@@ -1,0 +1,47 @@
+# Dependencies & Node Modules
+node_modules/
+**/node_modules/
+
+# Next.js Build Outputs & Cache
+.next/
+**/.next/
+out/
+build/
+dist/
+**/dist/
+*.tsbuildinfo
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+**/.env.local
+!**/.env.example
+
+# IDE & OS Caches
+.vscode/*
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Local lead data must not be committed; use Supabase for persistent storage.
+/frontend/data/leads.json
+.neon
+*.zip
+frontend.zip
