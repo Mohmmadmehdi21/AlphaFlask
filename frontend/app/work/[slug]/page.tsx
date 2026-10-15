@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ChevronRight, Github, Sparkles, Target, Compass, Code2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -41,6 +41,10 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 }
 
 export default function CaseStudyDetailPage({ params }: { params: { slug: string } }) {
+  if (params.slug === "collage-app") {
+    redirect("/work/sliss");
+  }
+
   const study = getCaseStudyBySlug(params.slug);
 
   if (!study) {
@@ -114,7 +118,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
                 <span className="text-charcoal font-medium">{study.industry}</span>
               </div>
               <div>
-                <span className="font-mono font-bold uppercase text-forest block mb-0.5">
+                <span className="font-mono font-bold uppercase text-forest block mb-1">
                   REPOSITORY
                 </span>
                 {study.githubUrl ? (
@@ -122,12 +126,14 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
                     href={study.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-forest font-medium hover:underline inline-flex items-center gap-1"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-sage/30 px-2.5 py-1 text-xs font-semibold text-forest transition-colors hover:bg-sage/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
                   >
-                    <Github className="w-3 h-3" /> View Source
+                    <Github className="w-3.5 h-3.5" />
+                    <span>View source</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 ) : (
-                  <span className="text-charcoal font-medium">{study.client}</span>
+                  <span className="text-charcoal font-medium">Internal Project</span>
                 )}
               </div>
             </div>
@@ -155,11 +161,11 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
       <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-4 space-y-6">
-              <div className="flex items-center gap-2">
+            <div className="lg:col-span-4 space-y-2">
+              <div className="flex items-center gap-2 mb-1">
                 <span className="h-[1px] w-6 bg-sage/60" />
                 <span className="text-xs font-semibold tracking-wider text-forest uppercase font-mono">
-                  BACKGROUND & HYPOTHESIS
+                  PROJECT BACKGROUND
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-charcoal leading-snug">
@@ -167,7 +173,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
               </h2>
             </div>
 
-            <div className="lg:col-span-8 space-y-8">
+            <div className="lg:col-span-8 space-y-6">
               <div className="p-6 sm:p-8 rounded-2xl bg-beige/40 border border-beige-dark/70 space-y-3 shadow-xs">
                 <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider block">
                   PROJECT CONTEXT
@@ -312,11 +318,11 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
           <div className="max-w-4xl mx-auto p-8 sm:p-10 rounded-2xl bg-forest text-ivory space-y-4 shadow-card">
             <div className="flex items-center gap-2 text-sage-light font-mono text-xs font-bold uppercase">
               <Target className="w-4 h-4" />
-              <span>TRUTHFUL VERIFIED OUTCOME</span>
+              <span>PROJECT STATUS</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-bold text-ivory">
-              Current Status & Result
+              Current Status & Scope
             </h2>
 
             <p className="text-base sm:text-lg text-beige-light/90 leading-relaxed">
@@ -384,24 +390,24 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
       {relatedServicesData.length > 0 && (
         <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
           <Container>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="h-[1px] w-6 bg-sage/60" />
-                  <span className="text-xs font-semibold tracking-wider text-forest uppercase font-mono">
-                    SERVICES APPLIED
-                  </span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">
-                  Capabilities delivered in this project
-                </h2>
+            <div className="mb-10 space-y-3">
+              <div className="flex items-center gap-2">
+                <span className="h-[1px] w-6 bg-sage/60" />
+                <span className="text-xs font-semibold tracking-wider text-forest uppercase font-mono">
+                  SERVICES APPLIED
+                </span>
               </div>
-              <Link
-                href="/services"
-                className="text-xs font-bold uppercase tracking-wider text-forest hover:underline mt-2 md:mt-0"
-              >
-                View Services Architecture →
-              </Link>
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">
+                  Capabilities relevant to this project
+                </h2>
+                <Link
+                  href="/services"
+                  className="text-sm font-semibold text-forest hover:underline shrink-0 inline-flex items-center gap-1"
+                >
+                  View services architecture →
+                </Link>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">

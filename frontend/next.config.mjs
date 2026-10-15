@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   reactStrictMode: true,
   images: {
     remotePatterns: [
@@ -8,6 +9,15 @@ const nextConfig = {
         hostname: 'images.unsplash.com',
       },
     ],
+  },
+  async redirects() {
+    return [
+      {
+        source: '/work/collage-app',
+        destination: '/work/sliss',
+        permanent: true,
+      },
+    ];
   },
 };
 

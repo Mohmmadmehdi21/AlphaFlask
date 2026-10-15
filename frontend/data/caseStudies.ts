@@ -50,180 +50,211 @@ export interface CaseStudy {
 
 export const CASE_STUDIES_DATA: CaseStudy[] = [
   {
-    id: "collage-app",
-    slug: "collage-app",
-    project: "CollageApp",
-    shortTitle: "CollageApp Visual Canvas",
-    title: "Interactive web canvas & multi-layered visual composition engine",
-    eyebrow: "PRODUCT CONCEPT • MEDIA TECH",
-    client: "AlphaFlask Labs",
-    type: "Product Concept",
-    industry: "Media & Creative Tech",
-    year: "2026",
-    status: "Functional Browser Prototype",
+    id: "sliss",
+    slug: "sliss",
+    project: "SLISS",
+    shortTitle: "SLISS Student ERP Portal",
+    title: "Student ERP portal bringing academic information and campus services into a unified experience",
+    eyebrow: "INTERNAL PROJECT • EDTECH",
+    client: "ABES Institute of Technology Context",
+    type: "Internal Project",
+    industry: "Education Technology",
+    year: "2025",
+    status: "In Development",
     featured: true,
-    heroImage: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1600&q=85",
-    thumbnail: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
-    githubUrl: "https://github.com/Mohmmadmehdi21/CollageApp",
-    summary: "Interactive canvas and visual composition prototype built for modern web browsers without heavy desktop dependencies.",
+    heroImage: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=85",
+    thumbnail: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80",
+    summary: "A student-focused ERP portal designed to bring essential academic information and campus services into a unified digital experience.",
     challenge:
-      "Creators and designers frequently need fast, low-latency web tools to assemble multi-layered visual compositions, mood boards, and grid layouts directly in the browser without installing bulky desktop applications.",
+      "Students often need to access academic updates, schedules, attendance information and campus services through separate workflows. SLISS explores how these experiences can be organized within a single student-focused portal.",
     context:
-      "CollageApp was initiated as an internal product concept at AlphaFlask to test browser-native HTML5 Canvas rendering algorithms and real-time DOM composition telemetry.",
+      "SLISS is a student ERP portal concept focused on bringing academic information and essential campus services into a more unified digital experience. The project context includes areas such as attendance, timetable, bulletin, library, hostel, feedback and examination results. The availability and implementation status of each module must be verified against the actual project.",
     approach: [
-      { step: "01", title: "Problem Hypothesis", description: "Identified key friction points in browser-based image manipulation and canvas performance." },
-      { step: "02", title: "Canvas Architecture", description: "Designed an event-driven render loop capable of 60 FPS layer transformations." },
-      { step: "03", title: "UI & Grid Design", description: "Crafted a minimalist visual workspace with snapping grids and layer ordering controls." },
-      { step: "04", title: "Prototype Development", description: "Built the web application prototype using React, TypeScript, and custom Canvas API bindings." },
+      {
+        step: "01",
+        title: "Academic Information",
+        description:
+          "Identify the core academic information students need to access, including announcements, timetables, attendance and examination results.",
+      },
+      {
+        step: "02",
+        title: "Module Structure",
+        description:
+          "Organize student-facing functions into distinct modules with clear navigation and consistent interaction patterns.",
+      },
+      {
+        step: "03",
+        title: "Student Experience",
+        description:
+          "Structure the interface around readable academic information, predictable navigation and accessible interactions.",
+      },
+      {
+        step: "04",
+        title: "Application Implementation",
+        description:
+          "Implement and verify the portal using the technologies and application architecture present in the actual SLISS source code.",
+      },
     ],
     strategy:
-      "The product strategy focused strictly on core layer manipulation: scaling, rotation, opacity, and grid snapping. By eliminating unnecessary complex filters from the MVP, we maintained sub-16ms render frame times.",
+      "The project brings student-facing academic information and campus services into a structured portal experience. The final scope should reflect only the modules confirmed in the actual implementation.",
     design:
-      "The user interface adopts a dark, distraction-free workspace palette with high-contrast active bounds, intuitive drag handles, and lightweight layer telemetry panels.",
+      "The experience should help students locate important information through clear navigation, readable content and consistent page patterns. Describe specific UI behavior only when it exists in the implementation.",
     development:
-      "Engineered with React and TypeScript, leveraging HTML5 Canvas 2D Context for rendering. State management is optimized using immutable layer nodes to enable instant undo/redo stacks.",
+      "The technical architecture should be described using the actual SLISS source code, verified dependencies, available API integrations and configured data sources.",
     launch:
-      "Deployed as a web-based prototype environment hosted on modern CDN infrastructure for interactive testing and feature benchmarking.",
+      "Initial application scaffold initialized and configured in Flutter and Dart, with module implementations under active development and verification.",
     outcome:
-      "Functional product prototype developed to prove browser-native canvas rendering capabilities and interactive layer layout algorithms.",
+      "SLISS is a student ERP portal project intended to organize academic information and campus services. Its current implementation status and completed modules must be established from the available source code.",
     metrics: [
-      { label: "Status", value: "Functional Prototype" },
-      { label: "Target Platform", value: "Browser Canvas" },
-      { label: "Frame Rate", value: "60 FPS Target" },
+      { label: "Project Type", value: "Internal Project" },
+      { label: "Target Platform", value: "Cross-Platform (Flutter)" },
+      { label: "Development Status", value: "In Development" },
     ],
-    gallery: [
-      {
-        url: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
-        alt: "CollageApp Canvas Interface Prototype",
-        caption: "Main interactive canvas workspace featuring layer controls and real-time grid alignment.",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1200&q=80",
-        alt: "UI Layer Hierarchy & Controls",
-        caption: "Minimalist layer management panel designed for low cognitive load.",
-      },
-    ],
-    technology: ["TypeScript", "React", "HTML5 Canvas API", "Tailwind CSS"],
+    gallery: [],
+    technology: ["Flutter", "Dart"],
     services: ["strategy-validation", "product-design", "product-development"],
-    metaTitle: "CollageApp — Product Concept | AlphaFlask",
-    metaDescription: "Explore CollageApp, an interactive web canvas and multi-layered visual composition prototype built by AlphaFlask.",
+    metaTitle: "SLISS — Student ERP Portal | AlphaFlask",
+    metaDescription: "Explore SLISS, a student-focused ERP portal designed to bring essential academic information and campus services into a unified digital experience.",
   },
   {
     id: "expense-tracker",
     slug: "expense-tracker",
     project: "ExpenseTracker",
-    shortTitle: "ExpenseTracker Dashboard",
-    title: "Internal financial management & cash flow telemetry application",
-    eyebrow: "INTERNAL PROJECT • FINTECH",
-    client: "AlphaFlask Internal",
-    type: "Internal Project",
-    industry: "FinTech / Productivity",
+    shortTitle: "ExpenseTracker Mobile App",
+    title: "Cross-platform mobile application for personal expense tracking, budget management & receipt scanning",
+    eyebrow: "MOBILE APPLICATION • FINTECH",
+    client: "Personal Project / Open Source",
+    type: "Product Concept",
+    industry: "FinTech / Personal Finance",
     year: "2026",
-    status: "Active Internal Tool",
+    status: "Working Mobile Application",
     featured: false,
     heroImage: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1600&q=85",
     thumbnail: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80",
     githubUrl: "https://github.com/Mohmmadmehdi21/ExpenseTracker",
-    summary: "Internal cash flow and recurring subscription tracking application built for early-stage operational transparency.",
+    summary: "Flutter-based personal expense management application for tracking transactions, monitoring category budgets, scanning receipts with OCR, and visualizing spending patterns.",
     challenge:
-      "Managing recurring SaaS vendor subscriptions, project hardware expenses, and cash burn across early-stage initiatives requires transparent, real-time category visualization.",
+      "Individuals often struggle to maintain consistent financial records when logging transactions requires tedious manual entry and spending insights remain scattered across fragmented payment methods.",
     context:
-      "Built as an internal operational tool at AlphaFlask to centralize team expenditure logs, recurring billing schedules, and monthly budget summary charts.",
+      "ExpenseTracker was developed as a cross-platform mobile application combining daily transaction entry, category-level budgeting, automated camera receipt scanning, and on-device analytics.",
     approach: [
-      { step: "01", title: "Internal Requirements", description: "Mapped recurring subscription items, vendor tags, and monthly burn rate parameters." },
-      { step: "02", title: "Database & Schema", description: "Architected clean relational data schemas for transactions, categories, and audit trails." },
-      { step: "03", title: "Dashboard UX", description: "Designed low-friction data entry forms and real-time expense category distribution charts." },
-      { step: "04", title: "Fullstack Engineering", description: "Implemented using Next.js App Router, Server Components, and Recharts telemetry." },
+      { step: "01", title: "Requirements & Planning", description: "Defined user workflows for quick expense entry, category-based budgeting, monthly income tracking, and receipt scanning." },
+      { step: "02", title: "Data Models & Persistence", description: "Structured Cloud Firestore collections for real-time transaction records, user preferences, dynamic currency settings, and budget limits." },
+      { step: "03", title: "Mobile UI & Experience", description: "Crafted a Material 3 mobile interface with custom dark/light themes, dynamic currency switching, and intuitive bottom navigation." },
+      { step: "04", title: "Flutter Integration", description: "Implemented the mobile application using Flutter and Dart, integrating Firebase Authentication, Google ML Kit OCR, and fl_chart visualizations." },
     ],
     strategy:
-      "Focused on speed-of-entry and immediate visibility into recurring monthly commitments versus variable project expenditures.",
+      "The product strategy prioritizes low-friction logging and immediate financial clarity. By providing quick category selection, dynamic currency configuration (INR, USD, EUR, GBP, AED), and on-device receipt scanning, the app simplifies daily personal expense discipline.",
     design:
-      "Clean, high-contrast dashboard layout utilizing AlphaFlask's warm beige and charcoal palette, clear typography headers, and responsive chart visualizations.",
+      "The mobile interface adopts Flutter Material 3 with adaptive light and dark themes, high-contrast category badges, interactive modal dialogs for setting income and limits, and clear typography for effortless scanning.",
     development:
-      "Developed using Next.js 14 App Router and TypeScript. Form validation and entry processing execute via Next Server Actions with Recharts for responsive SVG visualization.",
+      "Built with Flutter and Dart using Firebase Authentication for secure access and Cloud Firestore for real-time cloud data synchronization. Implemented Google ML Kit for on-device receipt text recognition, fl_chart for spending breakdown charts, and dedicated services for PDF and Excel export generation.",
     launch:
-      "Deployed internally for operational cash flow tracking and recurring expense management.",
+      "Packaged and verified as a cross-platform mobile codebase featuring complete transaction CRUD flows, receipt OCR scanning, and native document export.",
     outcome:
-      "Internal financial management application successfully deployed to streamline vendor budget tracking and monthly cash flow visibility.",
+      "Working mobile expense management application providing real-time transaction tracking, automated receipt scanning, category budget monitoring, and native PDF/Excel report generation.",
     metrics: [
-      { label: "Status", value: "Internal Active Tool" },
-      { label: "Architecture", value: "Next.js App Router" },
-      { label: "Data Telemetry", value: "Real-time Charts" },
+      { label: "Platform", value: "Flutter Mobile (iOS & Android)" },
+      { label: "Backend", value: "Firebase & Cloud Firestore" },
+      { label: "Analytics", value: "Interactive Charts (fl_chart)" },
     ],
     gallery: [
       {
         url: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80",
-        alt: "ExpenseTracker Dashboard Overview",
-        caption: "Main executive dashboard displaying recurring expenses and burn rate telemetry.",
+        alt: "ExpenseTracker Financial Overview",
+        caption: "Mobile financial tracking interface displaying recent expenses, income targets, and balance calculations.",
       },
       {
         url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-        alt: "Category Expense Breakdown Chart",
-        caption: "Categorized breakdown visualization for recurring software subscriptions.",
+        alt: "Spending Analytics & Category Breakdown",
+        caption: "Visual category distribution and monthly expense breakdown charts powered by fl_chart.",
       },
     ],
-    technology: ["Next.js 14", "TypeScript", "Tailwind CSS", "Recharts"],
+    technology: ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "fl_chart", "Google ML Kit", "Provider"],
     services: ["product-design", "product-development"],
-    metaTitle: "ExpenseTracker — Internal Project | AlphaFlask",
-    metaDescription: "Explore ExpenseTracker, an internal financial management and cash flow application developed by AlphaFlask.",
+    metaTitle: "ExpenseTracker — Mobile Expense Application | AlphaFlask",
+    metaDescription: "Explore ExpenseTracker, a Flutter and Firebase mobile application for personal expense tracking, receipt OCR scanning, and spending analytics.",
   },
   {
     id: "medisim-bio",
     slug: "medisim-bio",
-    project: "MediSimBio",
-    shortTitle: "MediSimBio Interface",
-    title: "Interactive web simulation & bio-telemetry visualization portal",
-    eyebrow: "EXPERIMENTAL WORK • HEALTHTECH",
-    client: "AlphaFlask Research Concept",
-    type: "Experimental Work",
-    industry: "HealthTech / Simulation",
+    project: "MediSimbio",
+    shortTitle: "MediSimbio Healthcare Platform",
+    title: "Connected healthcare platform unifying patient identity, longitudinal health records & coordinated care",
+    eyebrow: "HEALTHCARE PLATFORM • DIGITAL HEALTH",
+    client: "MediSimbio Platform Concept",
+    type: "Product Concept",
+    industry: "HealthTech / Digital Health",
     year: "2025",
-    status: "Experimental Research Prototype",
+    status: "Mobile Application Prototype",
     featured: false,
     heroImage: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1600&q=85",
     thumbnail: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
     githubUrl: "https://github.com/Mohmmadmehdi21/medisimbio",
-    summary: "Interactive web simulation interface designed for bio-telemetry parameter visualization and interactive data modeling.",
+    summary:
+      "A patient-facing healthcare application engineered with Flutter and Dart, focused on verifiable patient identity, longitudinal medical records, consent-driven provider access, and emergency care workflows.",
     challenge:
-      "Visualizing complex mathematical parameters and dynamic bio-telemetry data in standard web interfaces without causing browser render lag.",
+      "Patients face fragmented healthcare journeys where clinical records, prescriptions, and diagnostic reports remain trapped in isolated provider silos. In emergencies or routine consultations, the absence of an accessible longitudinal health history and verifiable patient identity delays treatment and increases risk.",
     context:
-      "MediSimBio was developed as an experimental research project to explore interactive SVG data charts, real-time slider controls, and high-density telemetry layouts.",
+      "MediSimbio is designed as a patient-centered healthcare platform connecting individuals with verified healthcare participants. Built around a unique alphanumeric Med ID, the application provides structured management for prescriptions, lab reports, doctor consultations, time-bounded consent-driven record sharing, and policy-governed emergency QR access.",
     approach: [
-      { step: "01", title: "Domain Exploration", description: "Researched bio-telemetry parameter formats and dynamic charting requirements." },
-      { step: "02", title: "Data Viz Architecture", description: "Tested D3.js and SVG rendering layers for reactive slider updates." },
-      { step: "03", title: "High-Contrast UI", description: "Crafted a clinical dark-mode dashboard interface for complex data sets." },
+      {
+        step: "01",
+        title: "Healthcare Domain & Requirements",
+        description:
+          "Identified core requirements for patient identity continuity, longitudinal record organization, consent-governed data sharing, and rapid emergency responder access.",
+      },
+      {
+        step: "02",
+        title: "Patient Identity & Data Architecture",
+        description:
+          "Designed structured models for unique Med ID generation (MD-XXXX-XXXX), emergency health profiles, prescriptions, lab reports, and scoped access grants.",
+      },
+      {
+        step: "03",
+        title: "Mobile Interface & Patient Flows",
+        description:
+          "Crafted accessible Flutter screens for onboarding, multi-method authentication (Email, Google, Phone OTP), health records, appointment booking, and emergency care.",
+      },
+      {
+        step: "04",
+        title: "Application Architecture & Firebase",
+        description:
+          "Implemented Flutter client services connecting to Firebase Authentication and Cloud Firestore for real-time document synchronization, status tracking, and QR encoding.",
+      },
     ],
     strategy:
-      "Explored how parameter inputs (dosage, rate, threshold) can dynamically update visual charts in real time with zero latency.",
+      "The product strategy centers on establishing patient ownership over clinical records and medical identity. By assigning a persistent Med ID and providing transparent, time-bounded consent controls, MediSimbio bridges the gap between disconnected clinics, diagnostic labs, and emergency first responders while keeping patient authorization at the center.",
     design:
-      "Clinical, high-contrast dark visual system emphasizing data legibility, structured control sliders, and clear telemetry status indicators.",
+      "The mobile experience utilizes Material 3 with a calming healthcare color palette (primary medical teal #0B7A6E on light background #F8FCFA) and clean Inter typography. Key user flows feature structured onboarding slides, clear Med ID identity cards with QR displays, categorized record feeds, intuitive appointment scheduling, and high-visibility emergency action prompts.",
     development:
-      "Built with React, TypeScript, D3.js data binding, and Tailwind CSS layout utilities.",
+      "Engineered with Flutter and Dart, integrating Firebase Authentication for email/password, Google Sign-In, and phone OTP verification. Cloud Firestore serves as the reactive database layer, structuring user profiles, scoped consent records, appointments, and medical record subcollections. The client integrates qr_flutter for emergency token rendering and SharedPreferences for persistent local device preferences.",
     launch:
-      "Internal research environment created for testing browser data visualization algorithms.",
+      "Mobile application prototype built and validated across core patient journeys, featuring working authentication, Med ID generation, health record feeds, appointment flows, and emergency care simulation.",
     outcome:
-      "Experimental simulation interface created to prove dynamic parameter modeling and high-density data rendering in web environments.",
+      "MediSimbio establishes a functional mobile prototype demonstrating patient identity management via Med ID, structured health record viewing, granular consent control, and policy-governed emergency access. Modules such as lab diagnostics booking and full hospital discovery remain marked as planned integrations in the ecosystem roadmap.",
     metrics: [
-      { label: "Status", value: "Experimental Work" },
-      { label: "Focus Area", value: "Bio-Telemetry Viz" },
-      { label: "Render Engine", value: "SVG / D3.js" },
+      { label: "Status", value: "Mobile Prototype" },
+      { label: "Focus Area", value: "Patient Identity & Records" },
+      { label: "Core Architecture", value: "Flutter / Firebase" },
     ],
     gallery: [
       {
         url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80",
-        alt: "MediSimBio Simulation Interface",
-        caption: "Clinical simulation control interface displaying real-time telemetry charts.",
+        alt: "MediSimbio Connected Healthcare Platform",
+        caption: "Mobile healthcare application unifying patient identity, digital health records, and coordinated care access.",
       },
       {
         url: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80",
-        alt: "Telemetry Parameter Controls",
-        caption: "Interactive parameter adjustments for biological simulation modeling.",
+        alt: "Patient Health Information & Care Access",
+        caption: "Patient-centered interface for Med ID profile management, consent-driven record access, and appointment scheduling.",
       },
     ],
-    technology: ["React", "TypeScript", "D3.js", "Tailwind CSS"],
+    technology: ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore", "Google Sign-In", "qr_flutter", "SharedPreferences"],
     services: ["strategy-validation", "product-development"],
-    metaTitle: "MediSimBio — Experimental Work | AlphaFlask",
-    metaDescription: "Explore MediSimBio, an experimental bio-telemetry visualization portal built by AlphaFlask.",
+    metaTitle: "MediSimbio — Connected Healthcare Platform | AlphaFlask",
+    metaDescription:
+      "Explore MediSimbio, a patient-facing Flutter and Firebase mobile healthcare platform unifying patient identity, longitudinal health records, and emergency workflows.",
   },
 ];
 
@@ -233,6 +264,9 @@ export function getCaseStudies(): CaseStudy[] {
 }
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
+  if (slug === "collage-app") {
+    return CASE_STUDIES_DATA.find((study) => study.slug === "sliss");
+  }
   return CASE_STUDIES_DATA.find((study) => study.slug === slug);
 }
 

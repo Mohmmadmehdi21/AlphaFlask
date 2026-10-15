@@ -191,7 +191,7 @@ export const INDUSTRIES_DATA: Industry[] = [
       "product-development",
       "growth-marketing",
     ],
-    selectedWorkSlugs: ["collage-app"],
+    selectedWorkSlugs: ["sliss"],
     keyChallenges: [
       "Fierce online competition for customer attention",
       "Checkout drop-off and mobile page latency",
@@ -270,7 +270,7 @@ export const INDUSTRIES_DATA: Industry[] = [
       "product-development",
       "growth-marketing",
     ],
-    selectedWorkSlugs: ["collage-app"],
+    selectedWorkSlugs: ["sliss"],
     keyChallenges: [
       "Low learner completion rates and engagement decay",
       "Varying device hardware & internet bandwidth",
