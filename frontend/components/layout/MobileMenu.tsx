@@ -69,8 +69,9 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
           {/* Nav Links */}
           <nav className="flex flex-col gap-5 my-auto">
             {MAIN_NAV_ITEMS.map((item, idx) => {
-              const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
               const isExact = pathname === item.href;
+              const isParentSection = item.href !== "/" && (pathname === item.href || pathname.startsWith(`${item.href}/`));
+              const isActive = isExact || isParentSection;
               return (
                 <motion.div
                   key={item.href}

@@ -43,8 +43,9 @@ export const Header: React.FC = () => {
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-5 lg:gap-6 xl:gap-7">
             {MAIN_NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
               const isExact = pathname === item.href;
+              const isParentSection = item.href !== "/" && (pathname === item.href || pathname.startsWith(`${item.href}/`));
+              const isActive = isExact || isParentSection;
               return (
                 <Link
                   key={item.href}

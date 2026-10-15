@@ -40,8 +40,7 @@ export const BookACallPageContent: React.FC = () => {
         <Breadcrumbs
           items={[
             { label: "Home", href: "/" },
-            { label: "Contact", href: "/contact" },
-            { label: "Book a Call", href: "/book-a-call" },
+            { label: "Book a Call" },
           ]}
         />
 
@@ -86,81 +85,50 @@ export const BookACallPageContent: React.FC = () => {
         ) : (
           <>
             {/* ---------------------------------------------------- */}
-            {/* HERO SECTION                                         */}
+            {/* HERO & SCHEDULER SECTION                             */}
             {/* ---------------------------------------------------- */}
             <section className="py-8 md:py-14 border-b border-beige-dark/50">
-              <div className="max-w-3xl">
+              <div className="max-w-3xl mb-8">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="h-[1px] w-6 bg-sage/60" />
                   <span className="text-xs font-semibold tracking-wider text-forest uppercase font-mono">
-                    START A CONVERSATION
+                    DISCOVERY CALL
                   </span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-charcoal tracking-tight leading-[1.1] mb-6">
                   Have an idea <span className="text-forest">worth building?</span>
                 </h1>
                 <p className="text-base sm:text-lg text-muted-grey leading-relaxed">
-                  Let&apos;s understand what you&apos;re building, where you&apos;re headed and how AlphaFlask can help you move forward.
+                  Choose a suitable time for a conversation about your business, product, goals and challenges. We&apos;ll explore where you&apos;re headed and how AlphaFlask can help you move forward.
                 </p>
-              </div>
 
-              {/* Lead Qualified Badge Context */}
-              {briefContext?.leadId && (
-                <div className="mt-8 p-4 rounded-xl bg-forest text-ivory flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 max-w-3xl">
-                  <div className="flex items-center gap-3">
-                    <Sparkles className="w-5 h-5 text-sage-light shrink-0" />
-                    <div className="text-xs">
-                      <span className="font-bold text-ivory block">Project Brief Recorded</span>
-                      <span className="text-sage-light">
-                        Lead Reference: <span className="font-mono">{briefContext.leadId}</span>
-                      </span>
+                {/* Lead Qualified Badge Context */}
+                {briefContext?.leadId && (
+                  <div className="mt-8 p-4 rounded-xl bg-forest text-ivory flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 max-w-3xl">
+                    <div className="flex items-center gap-3">
+                      <Sparkles className="w-5 h-5 text-sage-light shrink-0" />
+                      <div className="text-xs">
+                        <span className="font-bold text-ivory block">Project Brief Recorded</span>
+                        <span className="text-sage-light">
+                          Lead Reference: <span className="font-mono">{briefContext.leadId}</span>
+                        </span>
+                      </div>
                     </div>
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-forest-hover px-2.5 py-1 rounded text-sage-light border border-forest-light">
+                      QUALIFIED
+                    </span>
                   </div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-forest-hover px-2.5 py-1 rounded text-sage-light border border-forest-light">
-                    QUALIFIED
-                  </span>
-                </div>
-              )}
+                )}
 
-              {/* Secondary navigation to contact form */}
-              <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1.5 text-forest hover:text-forest-hover font-bold hover:underline transition-all"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Prefer to send a project brief first? Contact AlphaFlask →</span>
-                </Link>
-              </div>
-            </section>
-
-            {/* ---------------------------------------------------- */}
-            {/* SCHEDULER SECTION                                    */}
-            {/* ---------------------------------------------------- */}
-            <section className="py-10 border-b border-beige-dark/50">
-              <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider block mb-1">
-                    PRIMARY STEP
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-charcoal">
-                    Book a Discovery Call
-                  </h2>
-                  <p className="text-xs sm:text-sm text-muted-grey mt-1 max-w-xl leading-relaxed">
-                    Choose a suitable time for a conversation about your business, product, goals and current challenges.
-                  </p>
-                </div>
-
-                <div className="shrink-0">
-                  <a
-                    href={DEFAULT_CALENDLY_EVENT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-forest hover:text-forest-hover underline"
+                {/* Secondary navigation to contact form */}
+                <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1.5 text-forest hover:text-forest-hover font-bold hover:underline transition-all"
                   >
-                    <span>Book directly on Calendly →</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                    <span>Prefer to send a project brief first? Contact AlphaFlask</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
 
@@ -175,20 +143,20 @@ export const BookACallPageContent: React.FC = () => {
             {/* WHAT TO EXPECT SECTION                               */}
             {/* ---------------------------------------------------- */}
             <section className="py-12">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider block mb-1">
-                    FOUNDER-FRIENDLY AGENDA
-                  </span>
+              <div className="mb-6 space-y-2">
+                <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider block">
+                  FOUNDER-FRIENDLY AGENDA
+                </span>
+                <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
                   <h3 className="text-xl font-bold text-charcoal">What to Expect on the Call</h3>
+                  <Link
+                    href="/contact"
+                    className="text-xs font-bold text-forest hover:text-forest-hover transition-colors inline-flex items-center gap-1 font-mono"
+                  >
+                    <span>Submit project brief instead</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
-                <Link
-                  href="/contact"
-                  className="text-xs font-bold text-muted-grey hover:text-forest transition-colors inline-flex items-center gap-1 font-mono hidden sm:inline-flex"
-                >
-                  <span>Submit project brief instead</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

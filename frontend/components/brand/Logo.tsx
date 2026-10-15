@@ -64,11 +64,11 @@ export const Logo: React.FC<LogoProps> = ({
           {showTagline && (
             <span
               className={cn(
-                "text-xs tracking-wider uppercase font-semibold mt-1",
+                "text-xs tracking-wider font-semibold mt-1",
                 isDark ? "text-sage-light" : "text-sage"
               )}
             >
-              BUILD • BRAND • GROW
+              Build • Brand • Grow
             </span>
           )}
         </div>
