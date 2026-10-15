@@ -1,7 +1,8 @@
 export const BRAND = {
   name: "AlphaFlask",
+  copyrightYear: 2026,
   legalNamePlaceholder: "AlphaFlask (Legal Entity Name To Be Confirmed)",
-  tagline: "BUILD • BRAND • GROW",
+  tagline: "Build • Brand • Grow",
   eyebrow: "STARTUP EXECUTION PARTNER",
   headline: "Build What Matters.",
   subheadline:

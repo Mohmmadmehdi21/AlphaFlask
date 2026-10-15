@@ -48,7 +48,7 @@ export const Footer: React.FC = () => {
               <h3 className="text-xs font-semibold uppercase tracking-wider text-ivory font-mono">
                 {group.title}
               </h3>
-              <ul className={group.title === "Navigation" ? "grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm" : "space-y-2.5 text-sm"}>
+              <ul className={group.title === "Navigation" ? "grid grid-cols-1 gap-y-2 text-sm" : "space-y-2.5 text-sm"}>
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <Link
@@ -66,7 +66,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar: Copyright on Left, GitHub & Legal Grouped on Right */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-grey">
-          <p suppressHydrationWarning>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
+          <p>© {BRAND.copyrightYear} {BRAND.name}. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center gap-6">
             <a
