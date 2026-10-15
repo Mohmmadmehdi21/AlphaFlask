@@ -11,7 +11,7 @@ interface ErrorProps {
   reset: () => void;
 }
 
-export default function ErrorBoundary({ error, reset }: ErrorProps) {
+export default function AppError({ error, reset }: ErrorProps) {
   useEffect(() => {
     console.error("[AlphaFlask App Error Caught]:", error);
 

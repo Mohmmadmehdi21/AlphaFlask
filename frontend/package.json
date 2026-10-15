@@ -3,11 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node -e \"const fs = require('fs'); if (fs.existsSync('.next/BUILD_ID')) { fs.rmSync('.next', { recursive: true, force: true }); console.log('[Auto-Clean] Cleared production artifacts from .next before starting dev server.'); }\"",
     "dev": "next dev -p 3001",
+    "dev:safe": "powershell -ExecutionPolicy Bypass -File scripts/manage-dev.ps1 -Action start",
+    "dev:status": "powershell -ExecutionPolicy Bypass -File scripts/manage-dev.ps1 -Action status",
+    "dev:stop": "powershell -ExecutionPolicy Bypass -File scripts/manage-dev.ps1 -Action stop",
+    "dev:restart": "powershell -ExecutionPolicy Bypass -File scripts/manage-dev.ps1 -Action restart",
+    "clean": "node -e \"const fs = require('fs'); if (fs.existsSync('.next')) fs.rmSync('.next', { recursive: true, force: true }); console.log('.next directory cleaned successfully');\"",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:contact-security": "node --test scripts/test-contact-security.cjs"
+    "migrate": "node scripts/migrate.js",
+    "test:contact-security": "node --test scripts/test-contact-security.cjs",
+    "test:hydration": "node --test scripts/test-hydration-invariants.cjs",
+    "test:e2e": "node scripts/test-e2e.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
