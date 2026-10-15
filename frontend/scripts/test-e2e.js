@@ -16,7 +16,8 @@ if (fs.existsSync(envFile)) {
 
 async function testE2E() {
   console.log("=== End-to-End Test: Neon Postgres Service ===");
-  console.log("1. Submitting lead via POST http://localhost:3000/api/v1/contact...");
+  const port = process.env.PORT || 3001;
+  console.log(`1. Submitting lead via POST http://localhost:${port}/api/v1/contact...`);
 
   const testPayload = {
     name: "Alex Rivera",
@@ -31,7 +32,7 @@ async function testE2E() {
     timeline: "1–3 months",
   };
 
-  const response = await fetch("http://localhost:3000/api/v1/contact", {
+  const response = await fetch(`http://localhost:${port}/api/v1/contact`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(testPayload),
@@ -48,7 +49,8 @@ async function testE2E() {
   const leadId = responseBody.leadId;
   console.log(`\n2. Verifying lead ${leadId} directly in Neon Postgres database...`);
 
-  const sql = neon(process.env.DATABASE_URL);
+  const dbUrl = (process.env.DATABASE_URL || "").trim().replace(/^["']|["']$/g, "");
+  const sql = neon(dbUrl);
   const rows = await sql`
     SELECT id, name, email, company, startup_stage, industry, what_building, help_needed, budget_range, timeline, submitted_at
     FROM public.alphaflask_leads
@@ -68,6 +70,8 @@ async function testE2E() {
     saved.company === testPayload.company
   ) {
     console.log("\n>>> SUCCESS: End-to-end verification passed! Data correctly persisted to Neon Lakebase Postgres.");
+    await sql`DELETE FROM public.alphaflask_leads WHERE id = ${leadId}`;
+    console.log("Cleaned test lead from database.");
   } else {
     throw new Error(`Saved lead data mismatch: ${JSON.stringify(saved)}`);
   }

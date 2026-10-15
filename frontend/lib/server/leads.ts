@@ -20,7 +20,7 @@ interface LeadRow {
 }
 
 export function getDatabaseUrl(): string {
-  const databaseUrl = process.env.DATABASE_URL?.trim();
+  const databaseUrl = process.env.DATABASE_URL?.trim().replace(/^["']|["']$/g, "");
   if (!databaseUrl) {
     throw new Error("Lead storage is not configured.");
   }
@@ -56,8 +56,10 @@ interface ResendEmailInput {
 }
 
 async function sendEmail(input: ResendEmailInput): Promise<boolean> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.RESEND_FROM_EMAIL?.trim() || "AlphaFlask Test <onboarding@resend.dev>";
+  const apiKey = process.env.RESEND_API_KEY?.trim().replace(/^["']|["']$/g, "");
+  const from =
+    process.env.RESEND_FROM_EMAIL?.trim().replace(/^["']|["']$/g, "") ||
+    "AlphaFlask Test <onboarding@resend.dev>";
   if (!apiKey) return false;
 
   try {
@@ -83,8 +85,9 @@ async function sendEmail(input: ResendEmailInput): Promise<boolean> {
 }
 
 export async function notifyLead(input: LeadRecordInput, leadId: string): Promise<void> {
-  const notificationEmail = process.env.LEAD_NOTIFICATION_EMAIL?.trim() || "alphaflaskinfo@gmail.com";
-  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const notificationEmail =
+    process.env.LEAD_NOTIFICATION_EMAIL?.trim().replace(/^["']|["']$/g, "") || "alphaflaskinfo@gmail.com";
+  const apiKey = process.env.RESEND_API_KEY?.trim().replace(/^["']|["']$/g, "");
 
   if (!apiKey) {
     console.warn(`[Lead notification skipped] Configuration is incomplete for ${leadId}.`);
