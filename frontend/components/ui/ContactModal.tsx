@@ -6,6 +6,7 @@ import { X, CheckCircle, Send, Loader2, Calendar, ArrowRight, AlertCircle } from
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { submitContactForm } from "@/lib/api/contact.api";
+import { saveBookingBriefSession } from "@/lib/scheduling";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -255,12 +256,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     Pick a time on our calendar to discuss your venture scope directly with a partner lead.
                   </p>
                   <Link
-                    href={`/book-a-call?name=${encodeURIComponent(
-                      submittedLead?.name || ""
-                    )}&email=${encodeURIComponent(
-                      submittedLead?.email || ""
-                    )}&leadId=${encodeURIComponent(submittedLead?.leadId || "")}`}
-                    onClick={onClose}
+                    href="/book-a-call"
+                    onClick={() => {
+                      saveBookingBriefSession(submittedLead?.leadId, submittedLead?.email);
+                      onClose();
+                    }}
                     className="inline-flex items-center justify-center gap-2 w-full py-3 bg-forest text-ivory rounded-xl text-xs font-bold hover:bg-forest-hover transition-colors shadow-sm"
                   >
                     <span>Book Discovery Call</span>
@@ -297,6 +297,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     value={formData.hp}
                     onChange={(e) => setFormData({ ...formData, hp: e.target.value })}
                     className="hidden"
+                    autoComplete="off"
                     tabIndex={-1}
                     aria-hidden="true"
                   />

@@ -1,33 +1,35 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import {
-  Calendar,
   CheckCircle,
-  Clock,
   ArrowRight,
-  ShieldCheck,
   ArrowLeft,
-  Mail,
-  User,
   Sparkles,
+  ExternalLink,
+  Calendar,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { CalendlyEmbed } from "@/components/scheduling/CalendlyEmbed";
-import { getSchedulingConfig } from "@/lib/scheduling";
+import {
+  getSchedulingConfig,
+  DEFAULT_CALENDLY_EVENT_URL,
+  consumeBookingBriefSession,
+} from "@/lib/scheduling";
 
 export const BookACallPageContent: React.FC = () => {
-  const searchParams = useSearchParams();
-
-  const nameParam = searchParams.get("name") || "";
-  const emailParam = searchParams.get("email") || "";
-  const leadIdParam = searchParams.get("leadId") || "";
-
+  const [briefContext, setBriefContext] = useState<{ leadId?: string; email?: string } | null>(null);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+
+  useEffect(() => {
+    const brief = consumeBookingBriefSession();
+    if (brief) {
+      setBriefContext(brief);
+    }
+  }, []);
 
   const schedulingConfig = getSchedulingConfig();
 
@@ -65,9 +67,9 @@ export const BookACallPageContent: React.FC = () => {
                 </p>
               </div>
 
-              {emailParam && (
+              {briefContext?.email && (
                 <div className="p-4 rounded-xl bg-beige/40 border border-beige-dark/60 text-xs font-mono text-charcoal max-w-md mx-auto">
-                  Confirmation sent to: <span className="font-bold text-forest">{emailParam}</span>
+                  Confirmation sent to: <span className="font-bold text-forest">{briefContext.email}</span>
                 </div>
               )}
 
@@ -86,31 +88,31 @@ export const BookACallPageContent: React.FC = () => {
             {/* ---------------------------------------------------- */}
             {/* HERO SECTION                                         */}
             {/* ---------------------------------------------------- */}
-            <section className="py-8 md:py-16 border-b border-beige-dark/50">
+            <section className="py-8 md:py-14 border-b border-beige-dark/50">
               <div className="max-w-3xl">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="h-[1px] w-6 bg-sage/60" />
                   <span className="text-xs font-semibold tracking-wider text-forest uppercase font-mono">
-                    DISCOVERY CALL
+                    START A CONVERSATION
                   </span>
                 </div>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-charcoal tracking-tight leading-[1.1] mb-6">
-                  Let&apos;s Talk About What You&apos;re <span className="text-forest">Building.</span>
+                  Have an idea <span className="text-forest">worth building?</span>
                 </h1>
                 <p className="text-base sm:text-lg text-muted-grey leading-relaxed">
-                  Share your goals, challenges and immediate priorities. We&apos;ll use the conversation to understand the opportunity and explore whether AlphaFlask is the right partner.
+                  Let&apos;s understand what you&apos;re building, where you&apos;re headed and how AlphaFlask can help you move forward.
                 </p>
               </div>
 
               {/* Lead Qualified Badge Context */}
-              {leadIdParam && (
+              {briefContext?.leadId && (
                 <div className="mt-8 p-4 rounded-xl bg-forest text-ivory flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 max-w-3xl">
                   <div className="flex items-center gap-3">
                     <Sparkles className="w-5 h-5 text-sage-light shrink-0" />
                     <div className="text-xs">
                       <span className="font-bold text-ivory block">Project Brief Recorded</span>
                       <span className="text-sage-light">
-                        Lead Reference: <span className="font-mono">{leadIdParam}</span>
+                        Lead Reference: <span className="font-mono">{briefContext.leadId}</span>
                       </span>
                     </div>
                   </div>
@@ -119,22 +121,73 @@ export const BookACallPageContent: React.FC = () => {
                   </span>
                 </div>
               )}
+
+              {/* Secondary navigation to contact form */}
+              <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-forest hover:text-forest-hover font-bold hover:underline transition-all"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Prefer to send a project brief first? Contact AlphaFlask →</span>
+                </Link>
+              </div>
+            </section>
+
+            {/* ---------------------------------------------------- */}
+            {/* SCHEDULER SECTION                                    */}
+            {/* ---------------------------------------------------- */}
+            <section className="py-10 border-b border-beige-dark/50">
+              <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider block mb-1">
+                    PRIMARY STEP
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-charcoal">
+                    Book a Discovery Call
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted-grey mt-1 max-w-xl leading-relaxed">
+                    Choose a suitable time for a conversation about your business, product, goals and current challenges.
+                  </p>
+                </div>
+
+                <div className="shrink-0">
+                  <a
+                    href={DEFAULT_CALENDLY_EVENT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-forest hover:text-forest-hover underline"
+                  >
+                    <span>Book directly on Calendly →</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Calendly Inline Embed */}
+              <CalendlyEmbed
+                url={schedulingConfig.rawUrl}
+                onBookingConfirmed={() => setBookingConfirmed(true)}
+              />
             </section>
 
             {/* ---------------------------------------------------- */}
             {/* WHAT TO EXPECT SECTION                               */}
             {/* ---------------------------------------------------- */}
-            <section className="py-10 border-b border-beige-dark/50">
+            <section className="py-12">
               <div className="flex items-center justify-between mb-6">
-                <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider">
-                  WHAT TO EXPECT
-                </span>
+                <div>
+                  <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider block mb-1">
+                    FOUNDER-FRIENDLY AGENDA
+                  </span>
+                  <h3 className="text-xl font-bold text-charcoal">What to Expect on the Call</h3>
+                </div>
                 <Link
                   href="/contact"
-                  className="text-xs font-bold text-muted-grey hover:text-forest transition-colors inline-flex items-center gap-1 font-mono"
+                  className="text-xs font-bold text-muted-grey hover:text-forest transition-colors inline-flex items-center gap-1 font-mono hidden sm:inline-flex"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Update Qualification Brief</span>
+                  <span>Submit project brief instead</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
@@ -168,33 +221,26 @@ export const BookACallPageContent: React.FC = () => {
                     <span className="text-xs font-mono font-bold text-forest bg-forest/10 px-2 py-0.5 rounded inline-block">
                       {item.num}
                     </span>
-                    <h3 className="text-sm font-bold text-charcoal">{item.title}</h3>
+                    <h4 className="text-sm font-bold text-charcoal">{item.title}</h4>
                     <p className="text-xs text-muted-grey leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
-            </section>
 
-            {/* ---------------------------------------------------- */}
-            {/* SCHEDULER SECTION                                    */}
-            {/* ---------------------------------------------------- */}
-            <section className="py-12">
-              <div className="mb-6 flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider block mb-1">
-                    SELECT AN APPOINTMENT SLOT
+              {/* Bottom alternative CTA */}
+              <div className="mt-8 p-6 rounded-2xl bg-beige/40 border border-beige-dark/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="space-y-1 text-center sm:text-left">
+                  <span className="text-xs font-bold text-charcoal block">
+                    Prefer to share your requirements in writing first?
                   </span>
-                  <h2 className="text-2xl font-bold text-charcoal">Available Times</h2>
+                  <p className="text-xs text-muted-grey">
+                    Fill out our structured project brief. Our partner team reviews every submission within 24 hours.
+                  </p>
                 </div>
+                <Button variant="secondary" href="/contact" showArrow className="shrink-0 text-xs">
+                  Prefer to send a project brief first? Contact AlphaFlask →
+                </Button>
               </div>
-
-              <CalendlyEmbed
-                url={schedulingConfig.rawUrl}
-                name={nameParam}
-                email={emailParam}
-                leadId={leadIdParam}
-                onBookingConfirmed={() => setBookingConfirmed(true)}
-              />
             </section>
           </>
         )}

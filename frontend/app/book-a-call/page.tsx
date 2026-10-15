@@ -4,13 +4,13 @@ import { BookACallPageContent } from "@/components/scheduling/BookACallPageConte
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
-  title: "Book a Discovery Call | AlphaFlask",
+  title: "AlphaFlask Discovery Call | Book a Conversation",
   description:
-    "Schedule a conversation with AlphaFlask about your product, brand, business goals and execution priorities.",
+    "Book a discovery call with AlphaFlask to discuss your business, product, brand and growth goals.",
   openGraph: {
-    title: "Book a Discovery Call | AlphaFlask",
+    title: "AlphaFlask Discovery Call | Book a Conversation",
     description:
-      "Schedule a conversation with AlphaFlask about your product, brand, business goals and execution priorities.",
+      "Book a discovery call with AlphaFlask to discuss your business, product, brand and growth goals.",
     url: "https://alphaflask.com/book-a-call",
     siteName: "AlphaFlask",
     locale: "en_US",
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Book a Discovery Call | AlphaFlask",
+    title: "AlphaFlask Discovery Call | Book a Conversation",
     description:
-      "Schedule a conversation with AlphaFlask about your product, brand, business goals and execution priorities.",
+      "Book a discovery call with AlphaFlask to discuss your business, product, brand and growth goals.",
   },
   alternates: {
     canonical: "https://alphaflask.com/book-a-call",

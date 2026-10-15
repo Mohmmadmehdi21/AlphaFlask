@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone, Github } from "lucide-react";
@@ -68,7 +66,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar: Copyright on Left, GitHub & Legal Grouped on Right */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-grey">
-          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center gap-6">
             <a

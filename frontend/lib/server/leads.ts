@@ -1,4 +1,5 @@
 import { neon } from "@neondatabase/serverless";
+import { Resend } from "resend";
 
 export interface LeadRecordInput {
   name: string;
@@ -18,7 +19,7 @@ interface LeadRow {
   submitted_at: string;
 }
 
-function getDatabaseUrl() {
+export function getDatabaseUrl(): string {
   const databaseUrl = process.env.DATABASE_URL?.trim();
   if (!databaseUrl) {
     throw new Error("Lead storage is not configured.");
@@ -51,32 +52,41 @@ interface ResendEmailInput {
   to: string;
   subject: string;
   text: string;
+  type?: "notification" | "acknowledgement";
 }
 
 async function sendEmail(input: ResendEmailInput): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.RESEND_FROM_EMAIL?.trim();
-  if (!apiKey || !from) return false;
+  const from = process.env.RESEND_FROM_EMAIL?.trim() || "AlphaFlask Test <onboarding@resend.dev>";
+  if (!apiKey) return false;
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ from, to: [input.to], subject: input.subject, text: input.text }),
-    cache: "no-store",
-  });
+  try {
+    const resend = new Resend(apiKey);
+    const { data, error } = await resend.emails.send({
+      from,
+      to: [input.to],
+      subject: input.subject,
+      text: input.text,
+    });
 
-  return response.ok;
+    if (error) {
+      console.error("[Resend dispatch failed]:", error.name, error.message);
+      return false;
+    }
+
+    console.info(`[Resend email accepted] Type: ${input.type || "email"}, ID: ${data?.id || "unknown"}`);
+    return true;
+  } catch (err) {
+    console.error("[Resend dispatch error]:", err instanceof Error ? err.message : "Unknown error");
+    return false;
+  }
 }
 
 export async function notifyLead(input: LeadRecordInput, leadId: string): Promise<void> {
-  const notificationEmail = process.env.LEAD_NOTIFICATION_EMAIL?.trim();
-  const from = process.env.RESEND_FROM_EMAIL?.trim();
+  const notificationEmail = process.env.LEAD_NOTIFICATION_EMAIL?.trim() || "alphaflaskinfo@gmail.com";
   const apiKey = process.env.RESEND_API_KEY?.trim();
 
-  if (!notificationEmail || !from || !apiKey) {
+  if (!apiKey) {
     console.warn(`[Lead notification skipped] Configuration is incomplete for ${leadId}.`);
     return;
   }
@@ -99,6 +109,7 @@ export async function notifyLead(input: LeadRecordInput, leadId: string): Promis
       "What they are building:",
       input.whatBuilding,
     ].join("\n"),
+    type: "notification",
   });
 
   const acknowledgementEmail = sendEmail({
@@ -113,6 +124,7 @@ export async function notifyLead(input: LeadRecordInput, leadId: string): Promis
       "",
       "AlphaFlask",
     ].join("\n"),
+    type: "acknowledgement",
   });
 
   const results = await Promise.allSettled([ownerEmail, acknowledgementEmail]);

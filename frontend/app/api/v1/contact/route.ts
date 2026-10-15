@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { notifyLead, saveLead, type LeadRecordInput } from "@/lib/server/leads";
+import { consumeContactRateLimit } from "@/lib/server/contact-rate-limit";
 
 const ALLOWED_STAGES = [
   "Idea / Pre-Validation",
@@ -51,6 +52,28 @@ function invalid(message: string) {
 }
 
 export async function POST(request: Request) {
+  let rateLimit: Awaited<ReturnType<typeof consumeContactRateLimit>>;
+  try {
+    rateLimit = await consumeContactRateLimit(request);
+  } catch {
+    // Fail closed: no database lead write or email side effect if protection
+    // cannot identify the client or reach its shared storage.
+    return NextResponse.json(
+      { success: false, message: "Contact submissions are temporarily unavailable. Please try again shortly." },
+      { status: 503, headers: { "Retry-After": "60" } }
+    );
+  }
+
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { success: false, message: "Too many submissions. Please try again shortly." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateLimit.retryAfterSeconds || 1) },
+      }
+    );
+  }
+
   try {
     const body: unknown = await request.json();
     if (!body || typeof body !== "object" || Array.isArray(body)) {

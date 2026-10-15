@@ -12,6 +12,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   showArrow?: boolean;
   children: React.ReactNode;
   icon?: React.ReactNode;
+  onClick?: React.MouseEventHandler<any>;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -55,7 +56,11 @@ export const Button: React.FC<ButtonProps> = ({
 
   if (href) {
     return (
-      <Link href={href} className={cn(baseStyles, variants[variant], sizes[size], className)}>
+      <Link
+        href={href}
+        onClick={props.onClick}
+        className={cn(baseStyles, variants[variant], sizes[size], className)}
+      >
         {content}
       </Link>
     );

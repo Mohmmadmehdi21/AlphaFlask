@@ -19,6 +19,7 @@ import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { submitContactForm, ContactSubmission } from "@/lib/api/contact.api";
+import { saveBookingBriefSession } from "@/lib/scheduling";
 import { BRAND } from "@/lib/constants/brand";
 
 const STAGE_OPTIONS = [
@@ -244,6 +245,7 @@ export const ContactPageContent: React.FC = () => {
         name: formData.name,
         email: formData.email,
       });
+      saveBookingBriefSession(res.leadId, formData.email);
       setSubmitted(true);
     } catch (err: any) {
       setServerError(
@@ -282,6 +284,65 @@ export const ContactPageContent: React.FC = () => {
             <p className="text-base sm:text-lg text-muted-grey leading-relaxed">
               Tell us what you&apos;re building, where you are today and where you need help. We&apos;ll review your requirements to evaluate whether AlphaFlask is the right execution partner.
             </p>
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------- */}
+        {/* TWO DISTINCT PATHS: OPTION A vs OPTION B             */}
+        {/* ---------------------------------------------------- */}
+        <section className="py-8 border-b border-beige-dark/50" aria-label="Two options to connect">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Option A — Send an Enquiry */}
+            <div className="p-6 sm:p-7 rounded-2xl bg-white border border-beige-dark/80 shadow-sm flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono font-bold text-forest bg-forest/10 px-2.5 py-1 rounded">
+                    OPTION A
+                  </span>
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-muted-grey">
+                    STRUCTURED INTAKE
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-charcoal">Send an Enquiry</h2>
+                <p className="text-xs sm:text-sm text-muted-grey leading-relaxed">
+                  Submit a structured project brief with your startup stage, scope, and technical requirements. Our partner leads review every submission within 24 hours.
+                </p>
+              </div>
+              <a
+                href="#project-brief-form"
+                className="inline-flex items-center gap-2 text-xs font-bold text-forest hover:text-forest-hover font-mono transition-colors pt-1"
+              >
+                <span>Fill out brief below ↓</span>
+              </a>
+            </div>
+
+            {/* Option B — Book a Discovery Call */}
+            <div className="p-6 sm:p-7 rounded-2xl bg-forest text-ivory border border-forest-light shadow-sm flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-mono font-bold text-ivory bg-forest-hover px-2.5 py-1 rounded border border-forest-light">
+                    OPTION B
+                  </span>
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-sage-light">
+                    DIRECT SCHEDULER
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold text-ivory">Book a Discovery Call</h2>
+                <p className="text-xs sm:text-sm text-beige-light/80 leading-relaxed">
+                  Choose a suitable time on our calendar for a 30-minute conversation about your business, product, goals and current execution challenges.
+                </p>
+              </div>
+              <div className="pt-1">
+                <Button
+                  variant="secondary"
+                  href="/book-a-call"
+                  showArrow
+                  className="bg-ivory text-forest hover:bg-beige text-xs sm:text-sm font-bold w-full sm:w-auto justify-center"
+                >
+                  Book a Discovery Call →
+                </Button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -383,6 +444,26 @@ export const ContactPageContent: React.FC = () => {
               </div>
             </div>
 
+            {/* Quick Direct Discovery Call Card */}
+            <div className="p-6 rounded-2xl bg-beige/40 border border-beige-dark/60 text-xs text-charcoal/90 space-y-3">
+              <div className="flex items-center gap-2 font-bold text-forest font-mono uppercase text-[11px]">
+                <Calendar className="w-4 h-4" />
+                <span>Instant Scheduling</span>
+              </div>
+              <p className="text-xs text-muted-grey leading-relaxed">
+                Prefer to schedule immediately without submitting a written brief?
+              </p>
+              <Button
+                variant="outline"
+                size="sm"
+                href="/book-a-call"
+                showArrow
+                className="w-full justify-center text-xs"
+              >
+                Book a Discovery Call →
+              </Button>
+            </div>
+
             <div className="p-6 rounded-2xl bg-beige/40 border border-beige-dark/60 text-xs text-charcoal/90 space-y-2">
               <div className="flex items-center gap-2 font-bold text-forest font-mono uppercase text-[11px]">
                 <ShieldCheck className="w-4 h-4" />
@@ -395,7 +476,7 @@ export const ContactPageContent: React.FC = () => {
           </div>
 
           {/* Right Column: Lead Form */}
-          <div className="order-1 lg:order-2 lg:col-span-8 p-6 sm:p-10 rounded-3xl bg-white border border-beige-dark/80 shadow-sm">
+          <div id="project-brief-form" className="order-1 lg:order-2 lg:col-span-8 p-6 sm:p-10 rounded-3xl bg-white border border-beige-dark/80 shadow-sm scroll-mt-28">
             {submitted ? (
               <div className="text-center py-12 flex flex-col items-center gap-6" aria-live="polite">
                 <div className="w-16 h-16 bg-forest/10 rounded-full flex items-center justify-center text-forest">
@@ -425,11 +506,8 @@ export const ContactPageContent: React.FC = () => {
                   </div>
                   <Button
                     variant="primary"
-                    href={`/book-a-call?name=${encodeURIComponent(
-                      submittedLead?.name || ""
-                    )}&email=${encodeURIComponent(
-                      submittedLead?.email || ""
-                    )}&leadId=${encodeURIComponent(submittedLead?.leadId || "")}`}
+                    href="/book-a-call"
+                    onClick={() => saveBookingBriefSession(submittedLead?.leadId, submittedLead?.email)}
                     showArrow
                     className="w-full justify-center"
                   >
@@ -449,19 +527,27 @@ export const ContactPageContent: React.FC = () => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-10" noValidate>
                 {/* Form Primary Header */}
-                <div className="border-b border-beige-dark/60 pb-5">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="h-[1px] w-6 bg-forest/40" />
-                    <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider">
-                      PROJECT INTAKE
-                    </span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-beige-dark/60 pb-5">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="h-[1px] w-6 bg-forest/40" />
+                      <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider">
+                        OPTION A: PROJECT INTAKE
+                      </span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">
+                      Project Execution Brief
+                    </h2>
+                    <p className="text-xs sm:text-sm text-muted-grey mt-1">
+                      Complete the brief below to evaluate technical and strategic fit. All fields marked with * are required.
+                    </p>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-charcoal tracking-tight">
-                    Project Execution Brief
-                  </h2>
-                  <p className="text-xs sm:text-sm text-muted-grey mt-1">
-                    Complete the brief below to evaluate technical and strategic fit. All fields marked with * are required.
-                  </p>
+                  <Link
+                    href="/book-a-call"
+                    className="text-xs font-mono font-bold text-forest hover:text-forest-hover hover:underline inline-flex items-center gap-1 shrink-0"
+                  >
+                    <span>Option B: Book a Call →</span>
+                  </Link>
                 </div>
 
                 {/* Honeypot field (hidden from real users) */}
@@ -471,6 +557,7 @@ export const ContactPageContent: React.FC = () => {
                   value={formData.hp}
                   onChange={(e) => setFormData({ ...formData, hp: e.target.value })}
                   className="hidden"
+                  autoComplete="off"
                   tabIndex={-1}
                   aria-hidden="true"
                 />

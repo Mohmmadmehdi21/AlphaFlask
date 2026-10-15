@@ -26,6 +26,7 @@ export const FOOTER_NAV_GROUPS = [
       { label: "About", href: "/about" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
+      { label: "Book a Call", href: "/book-a-call" },
     ],
   },
   {
