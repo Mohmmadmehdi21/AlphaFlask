@@ -73,9 +73,9 @@ export const BuildBrandGrowSection: React.FC = () => {
   const activeStudio = STUDIOS.find((s) => s.id === hoveredId) || STUDIOS[0];
 
   return (
-    <section className="py-20 md:py-32 bg-ivory border-t border-beige-dark/50">
+    <section className="py-8 md:py-12 bg-ivory border-t border-beige-dark/50">
       <Container>
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="h-[1px] w-6 bg-sage/60" />

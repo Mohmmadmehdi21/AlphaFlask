@@ -10,7 +10,7 @@ import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 
 export const AboutSection: React.FC = () => {
   return (
-    <section className="py-20 md:py-32 bg-ivory border-t border-beige-dark/50 overflow-hidden">
+    <section className="py-8 md:py-12 bg-ivory border-t border-beige-dark/50 overflow-hidden">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Brand Story */}

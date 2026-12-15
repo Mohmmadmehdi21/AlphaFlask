@@ -65,7 +65,7 @@ export const FAQPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* HERO SECTION                                         */}
         {/* ---------------------------------------------------- */}
-        <section className="py-8 md:py-16 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="max-w-4xl">
             <div className="flex items-center gap-2 mb-3">
               <span className="h-[1px] w-6 bg-sage/60" />
@@ -156,7 +156,7 @@ export const FAQPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* FAQ ACCORDION LIST                                   */}
         {/* ---------------------------------------------------- */}
-        <section className="pb-16 border-b border-beige-dark/50">
+        <section className="pb-12 border-b border-beige-dark/50">
           {filteredFaqs.length === 0 ? (
             <div className="p-12 text-center rounded-2xl bg-beige/30 border border-beige-dark/50 max-w-xl mx-auto space-y-4">
               <HelpCircle className="w-10 h-10 text-sage mx-auto" />
@@ -243,7 +243,7 @@ export const FAQPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* STILL HAVE QUESTIONS? CTA SECTION                     */}
         {/* ---------------------------------------------------- */}
-        <section className="pt-16 max-w-4xl mx-auto text-center">
+        <section className="pt-10 max-w-4xl mx-auto text-center">
           <div className="p-8 sm:p-12 rounded-3xl bg-beige/40 border border-beige-dark/60 space-y-6">
             <div className="w-12 h-12 rounded-2xl bg-forest/10 text-forest flex items-center justify-center mx-auto">
               <MessageSquare className="w-6 h-6" />

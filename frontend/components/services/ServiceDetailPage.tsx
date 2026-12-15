@@ -130,7 +130,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service })
       </section>
 
       {/* 02 Problem / Context Section */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="max-w-4xl mx-auto space-y-6">
             <div className="flex items-center gap-2">
@@ -154,7 +154,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service })
       </section>
 
       {/* 03 Capabilities Section */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
@@ -207,7 +207,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service })
       </section>
 
       {/* 04 How We Work / Process Methodology */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="mb-12">
             <div className="flex items-center gap-2 mb-3">
@@ -241,7 +241,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service })
       </section>
 
       {/* 05 Deliverables Section */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5 space-y-4">
@@ -275,7 +275,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service })
       </section>
 
       {/* 06 Who It Is For / Ideal For */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="max-w-4xl mx-auto space-y-8">
             <div className="text-center space-y-3">
@@ -308,7 +308,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ service })
 
       {/* 07 Related Services Section */}
       {relatedServices.length > 0 && (
-        <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
           <Container>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
               <div>

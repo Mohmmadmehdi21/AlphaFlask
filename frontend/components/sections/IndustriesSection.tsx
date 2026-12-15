@@ -16,7 +16,7 @@ export const IndustriesSection: React.FC = () => {
   const activeIndustry = INDUSTRIES_DATA.find((i) => i.id === activeId) || INDUSTRIES_DATA[0];
 
   return (
-    <section className="py-20 md:py-32 bg-ivory border-t border-beige-dark/50 overflow-hidden">
+    <section className="py-8 md:py-12 bg-ivory border-t border-beige-dark/50 overflow-hidden">
       <Container>
         <SectionHeading
           eyebrow="CORE VERTICALS"

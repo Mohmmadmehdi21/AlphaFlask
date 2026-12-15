@@ -16,7 +16,7 @@ export const ServicesSection: React.FC = () => {
   const activeService = SERVICES_DATA.find((s) => s.id === activeId) || SERVICES_DATA[0];
 
   return (
-    <section className="py-20 md:py-32 bg-ivory border-t border-beige-dark/50">
+    <section className="py-8 md:py-12 bg-ivory border-t border-beige-dark/50">
       <Container>
         <SectionHeading
           eyebrow="CAPABILITIES"

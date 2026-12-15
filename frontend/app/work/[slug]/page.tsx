@@ -158,7 +158,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
       </section>
 
       {/* 02 Context & Challenge Section */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 space-y-2">
@@ -198,7 +198,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
 
       {/* 03 Approach & Execution Methodology */}
       {study.approach && study.approach.length > 0 && (
-        <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
           <Container>
             <div className="mb-12">
               <div className="flex items-center gap-2 mb-3">
@@ -233,7 +233,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
       )}
 
       {/* 04 Strategy, Design & Development Sections */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4 space-y-4">
@@ -313,7 +313,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
       </section>
 
       {/* 05 Current Status / Outcome */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="max-w-4xl mx-auto p-8 sm:p-10 rounded-2xl bg-forest text-ivory space-y-4 shadow-card">
             <div className="flex items-center gap-2 text-sage-light font-mono text-xs font-bold uppercase">
@@ -345,7 +345,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
 
       {/* 06 Visual Gallery Section */}
       {study.gallery && study.gallery.length > 0 && (
-        <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
           <Container>
             <div className="mb-12">
               <div className="flex items-center gap-2 mb-2">
@@ -388,7 +388,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
 
       {/* 07 Related Services Section */}
       {relatedServicesData.length > 0 && (
-        <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
           <Container>
             <div className="mb-10 space-y-3">
               <div className="flex items-center gap-2">
@@ -441,7 +441,7 @@ export default function CaseStudyDetailPage({ params }: { params: { slug: string
 
       {/* 08 Next Case Study Navigation */}
       {nextStudy && (
-        <section className="py-16 md:py-20 bg-ivory border-b border-beige-dark/50">
+        <section className="py-12 md:py-16 bg-ivory border-b border-beige-dark/50">
           <Container>
             <div className="p-8 sm:p-10 rounded-2xl bg-beige/40 border border-beige-dark/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="space-y-2">

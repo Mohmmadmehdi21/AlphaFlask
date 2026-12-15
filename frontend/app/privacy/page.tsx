@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="py-24 md:py-32 bg-ivory min-h-[70vh]">
+    <div className="py-16 md:py-20 bg-ivory min-h-[70vh]">
       <Container className="max-w-4xl">
         <div className="space-y-4 mb-12">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-sage">

@@ -20,7 +20,7 @@ export function WorkPageContent() {
   return (
     <div className="pt-28 bg-ivory min-h-screen">
       {/* Work Index Hero */}
-      <section className="pt-6 pb-16 md:pb-24 bg-ivory border-b border-beige-dark/50">
+      <section className="pt-6 pb-8 md:pb-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="mb-6">
             <Breadcrumbs items={[{ label: "Work" }]} />
@@ -46,7 +46,7 @@ export function WorkPageContent() {
       </section>
 
       {/* Curated Editorial Project Showcase */}
-      <section className="py-20 md:py-28 bg-ivory border-b border-beige-dark/50">
+      <section className="pt-8 md:pt-12 pb-12 md:pb-16 bg-ivory border-b border-beige-dark/50">
         <Container>
           {/* Featured Large Editorial Project */}
           {featured && (
@@ -54,7 +54,7 @@ export function WorkPageContent() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="mb-16 rounded-2xl bg-ivory border border-beige-dark/80 overflow-hidden shadow-card hover:shadow-2xl transition-all duration-300 group"
+              className="mb-12 rounded-2xl bg-ivory border border-beige-dark/80 overflow-hidden shadow-card hover:shadow-2xl transition-all duration-300 group"
             >
               <Link href={`/work/${featured.slug}`} className="block">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-8 sm:p-10 lg:p-12 items-center">

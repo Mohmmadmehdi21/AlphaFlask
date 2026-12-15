@@ -44,7 +44,7 @@ export const PackagesPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* HERO SECTION                                         */}
         {/* ---------------------------------------------------- */}
-        <section className="py-8 md:py-16 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 mb-3">
               <span className="h-[1px] w-6 bg-sage/60" />
@@ -79,7 +79,7 @@ export const PackagesPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* PACKAGES GRID                                        */}
         {/* ---------------------------------------------------- */}
-        <section className="py-12 md:py-20">
+        <section className="py-8 md:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
             {PACKAGES_DATA.map((pkg) => {
               const isFeatured = pkg.featured;

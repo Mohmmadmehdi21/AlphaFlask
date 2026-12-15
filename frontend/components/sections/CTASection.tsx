@@ -11,7 +11,7 @@ export const CTASection: React.FC = () => {
   const patternId = useId();
 
   return (
-    <section className="py-24 md:py-36 bg-forest text-ivory relative overflow-hidden">
+    <section className="py-12 md:py-16 bg-forest text-ivory relative overflow-hidden">
       {/* Subtle Background Pattern */}
       <div className="absolute inset-0 pointer-events-none opacity-5">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

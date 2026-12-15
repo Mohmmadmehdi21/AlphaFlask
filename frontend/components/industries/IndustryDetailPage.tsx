@@ -51,7 +51,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
   return (
     <div className="pt-28 bg-ivory min-h-screen flex flex-col">
       {/* 01 Industry Hero Section */}
-      <section className="pt-4 pb-16 md:pb-24 bg-ivory border-b border-beige-dark/50">
+      <section className="pt-4 pb-8 md:pb-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="mb-6">
             <Breadcrumbs
@@ -140,7 +140,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
       </section>
 
       {/* 02 Industry Problem Section */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="max-w-4xl mx-auto space-y-6">
             <div className="flex items-center gap-2">
@@ -164,7 +164,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
       </section>
 
       {/* 03 Typical Challenges Section */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
@@ -219,7 +219,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
       </section>
 
       {/* 04 AlphaFlask Capabilities for Industry */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="mb-12">
             <div className="flex items-center gap-2 mb-3">
@@ -267,7 +267,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
       </section>
 
       {/* 05 Relevant Services Integration */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
@@ -322,7 +322,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
       </section>
 
       {/* 06 Selected Work Integration */}
-      <section className="py-16 md:py-24 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
@@ -411,7 +411,7 @@ export const IndustryDetailPage: React.FC<IndustryDetailPageProps> = ({ industry
 
       {/* 07 Next Industry Navigation */}
       {nextIndustry && (
-        <section className="py-16 md:py-20 bg-ivory border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
           <Container>
             <div className="p-8 sm:p-10 rounded-2xl bg-beige/40 border border-beige-dark/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div className="space-y-2">

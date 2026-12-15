@@ -7,9 +7,9 @@ import { Layers, ShieldCheck, Cpu, Users2, Zap } from "lucide-react";
 
 export const TrustSection: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 bg-ivory border-y border-beige-dark/60">
+    <section className="py-8 md:py-12 bg-ivory border-y border-beige-dark/60">
       <Container>
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-12">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-8">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <span className="h-[1px] w-6 bg-sage/60" />
@@ -49,7 +49,7 @@ export const TrustSection: React.FC = () => {
         </div>
 
         {/* Trust pillars strip */}
-        <div className="mt-12 pt-8 border-t border-beige-dark/50 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs sm:text-sm font-medium text-charcoal">
+        <div className="mt-8 pt-6 border-t border-beige-dark/50 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs sm:text-sm font-medium text-charcoal">
           <div className="flex items-center gap-2.5">
             <Layers className="w-4 h-4 text-forest shrink-0" />
             <span>Integrated Pod Architecture</span>

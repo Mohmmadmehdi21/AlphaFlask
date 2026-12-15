@@ -30,7 +30,7 @@ export const InsightsPageContent: React.FC<InsightsPageContentProps> = ({ insigh
       : insights.filter((item) => item.category === selectedCategory);
 
   return (
-    <div className="pt-28 pb-16 bg-ivory min-h-screen">
+    <div className="pt-28 pb-12 bg-ivory min-h-screen">
       <Container>
         {/* Breadcrumb Navigation */}
         <Breadcrumbs
@@ -40,7 +40,7 @@ export const InsightsPageContent: React.FC<InsightsPageContentProps> = ({ insigh
         />
 
         {/* Hero Section */}
-        <section className="py-8 md:py-16 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 mb-3">
               <span className="h-[1px] w-6 bg-sage/60" />
@@ -153,7 +153,7 @@ export const InsightsPageContent: React.FC<InsightsPageContentProps> = ({ insigh
         </section>
 
         {/* Articles Grid */}
-        <section className="pb-16">
+        <section className="pb-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredInsights.map((article, idx) => (
               <motion.article

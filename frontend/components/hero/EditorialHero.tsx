@@ -13,7 +13,7 @@ export const EditorialHero: React.FC = () => {
   const [contactOpen, setContactOpen] = useState(false);
 
   return (
-    <section className="relative pt-[120px] pb-16 md:pb-24 lg:pb-32 bg-ivory overflow-hidden">
+    <section className="relative pt-[120px] pb-8 md:pb-12 lg:pb-16 bg-ivory overflow-hidden">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Hero Story Content (Columns 1-6) */}

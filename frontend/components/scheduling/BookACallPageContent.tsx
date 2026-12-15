@@ -48,7 +48,7 @@ export const BookACallPageContent: React.FC = () => {
           /* ---------------------------------------------------- */
           /* BOOKING CONFIRMATION SCREEN                           */
           /* ---------------------------------------------------- */
-          <section className="py-16">
+          <section className="py-10 md:py-12">
             <div className="max-w-2xl mx-auto p-8 sm:p-12 rounded-3xl bg-ivory border border-beige-dark/70 shadow-card text-center space-y-6">
               <div className="w-16 h-16 bg-forest/10 rounded-full flex items-center justify-center text-forest mx-auto">
                 <CheckCircle className="w-8 h-8" />
@@ -87,7 +87,7 @@ export const BookACallPageContent: React.FC = () => {
             {/* ---------------------------------------------------- */}
             {/* HERO & SCHEDULER SECTION                             */}
             {/* ---------------------------------------------------- */}
-            <section className="py-8 md:py-14 border-b border-beige-dark/50">
+            <section className="py-8 md:py-12 border-b border-beige-dark/50">
               <div className="max-w-3xl mb-8">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="h-[1px] w-6 bg-sage/60" />
@@ -142,7 +142,7 @@ export const BookACallPageContent: React.FC = () => {
             {/* ---------------------------------------------------- */}
             {/* WHAT TO EXPECT SECTION                               */}
             {/* ---------------------------------------------------- */}
-            <section className="py-12">
+            <section className="py-8 md:py-12">
               <div className="mb-6 space-y-2">
                 <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider block">
                   FOUNDER-FRIENDLY AGENDA

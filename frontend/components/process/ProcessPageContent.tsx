@@ -69,7 +69,7 @@ export const ProcessPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* HERO SECTION                                         */}
         {/* ---------------------------------------------------- */}
-        <section className="py-8 md:py-16 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="max-w-4xl">
             <div className="flex items-center gap-2 mb-3">
               <span className="h-[1px] w-6 bg-sage/60" />
@@ -112,7 +112,7 @@ export const ProcessPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* OPERATING PRINCIPLES                                 */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 border-b border-beige-dark/50">
+        <section className="py-8 border-b border-beige-dark/50">
           <div className="mb-10 text-center sm:text-left">
             <span className="text-xs font-mono font-bold tracking-wider text-forest uppercase block mb-2">
               FOUNDER-FIRST COMMITMENT
@@ -154,7 +154,7 @@ export const ProcessPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* DETAILED 8-STEP CUSTOMER JOURNEY                     */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 border-b border-beige-dark/50">
+        <section className="py-8 border-b border-beige-dark/50">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
               <span className="text-xs font-mono font-bold tracking-wider text-forest uppercase block mb-2">
@@ -322,7 +322,7 @@ export const ProcessPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* SPRINT CADENCE WALKTHROUGH                           */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 border-b border-beige-dark/50">
+        <section className="py-8 border-b border-beige-dark/50">
           <div className="max-w-3xl mb-12">
             <span className="text-xs font-mono font-bold tracking-wider text-forest uppercase block mb-2">
               EXECUTION ENGINE
@@ -371,7 +371,7 @@ export const ProcessPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* TRANSPARENCY & COMMUNICATION COMMITMENT               */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 border-b border-beige-dark/50">
+        <section className="py-8 border-b border-beige-dark/50">
           <div className="p-8 sm:p-12 rounded-3xl bg-forest text-ivory relative overflow-hidden">
             <div className="max-w-3xl relative z-10 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-light/20 text-sage-light text-xs font-mono font-bold uppercase">
@@ -404,7 +404,7 @@ export const ProcessPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* CALL TO ACTION                                       */}
         {/* ---------------------------------------------------- */}
-        <section className="pt-16 text-center">
+        <section className="pt-10 text-center">
           <div className="max-w-2xl mx-auto space-y-6">
             <h2 className="text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">
               Ready to experience structured execution?

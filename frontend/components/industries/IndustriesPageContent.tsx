@@ -20,7 +20,7 @@ export function IndustriesPageContent() {
   return (
     <div className="pt-28 bg-ivory min-h-screen">
       {/* Industries Parent Hero */}
-      <section className="pt-6 pb-16 md:pb-24 bg-ivory border-b border-beige-dark/50">
+      <section className="pt-6 pb-8 md:pb-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="mb-6">
             <Breadcrumbs items={[{ label: "Industries" }]} />
@@ -61,7 +61,7 @@ export function IndustriesPageContent() {
       </section>
 
       {/* Editorial Industry Categories Showcase */}
-      <section className="py-20 md:py-32 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="mb-16">
             <div className="flex items-center gap-2 mb-3">

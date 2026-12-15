@@ -14,7 +14,7 @@ export const CaseStudiesSection: React.FC = () => {
   const caseStudies = getCaseStudies();
 
   return (
-    <section className="py-20 md:py-32 bg-ivory border-t border-beige-dark/50">
+    <section className="py-8 md:py-12 bg-ivory border-t border-beige-dark/50">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-10">
           <div>

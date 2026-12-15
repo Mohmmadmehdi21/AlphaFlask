@@ -141,7 +141,7 @@ export const InsightDetailClient: React.FC<InsightDetailClientProps> = ({
 
         {/* Cover Image */}
         {article.image && (
-          <div className="relative aspect-[16/9] w-full max-w-4xl mx-auto rounded-2xl overflow-hidden border border-beige-dark/70 shadow-card mb-16">
+          <div className="relative aspect-[16/9] w-full max-w-4xl mx-auto rounded-2xl overflow-hidden border border-beige-dark/70 shadow-card mb-12">
             <ImageWithFallback
               src={article.image}
               alt={article.title}
@@ -156,7 +156,7 @@ export const InsightDetailClient: React.FC<InsightDetailClientProps> = ({
         {/* ---------------------------------------------------- */}
         {/* 03 — ARTICLE CONTENT                                 */}
         {/* ---------------------------------------------------- */}
-        <section className="max-w-3xl mx-auto mb-20">
+        <section className="max-w-3xl mx-auto mb-12">
           <MarkdownRenderer
             content={article.content}
             className="prose prose-lg prose-headings:font-bold prose-headings:text-charcoal prose-headings:tracking-tight prose-p:text-muted-grey prose-p:leading-relaxed prose-li:text-muted-grey prose-strong:text-charcoal text-charcoal/90 text-base sm:text-lg leading-relaxed space-y-6"
@@ -167,7 +167,7 @@ export const InsightDetailClient: React.FC<InsightDetailClientProps> = ({
         {/* 04 — RELATED ARTICLES                                */}
         {/* ---------------------------------------------------- */}
         {relatedArticles.length > 0 && (
-          <section className="py-16 border-t border-beige-dark/50 max-w-5xl mx-auto">
+          <section className="py-10 border-t border-beige-dark/50 max-w-5xl mx-auto">
             <div className="flex items-center justify-between mb-8">
               <div>
                 <span className="text-xs font-mono font-bold text-forest uppercase tracking-wider block mb-1">

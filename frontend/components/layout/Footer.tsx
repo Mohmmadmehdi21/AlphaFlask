@@ -8,10 +8,10 @@ import { BRAND } from "@/lib/constants/brand";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-charcoal text-ivory pt-16 md:pt-24 pb-12 border-t border-charcoal-light">
+    <footer className="bg-charcoal text-ivory pt-12 md:pt-16 pb-8 border-t border-charcoal-light">
       <Container>
         {/* Top Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-10 pb-16 border-b border-charcoal-light/60">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-10 pb-12 border-b border-charcoal-light/60">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4 text-left">
             <Logo variant="dark" href="/" />

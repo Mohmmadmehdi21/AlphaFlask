@@ -62,7 +62,7 @@ export const AboutPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* 01 — WHO WE ARE (Hero Section)                       */}
         {/* ---------------------------------------------------- */}
-        <section className="py-12 md:py-20 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -122,7 +122,7 @@ export const AboutPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* 02 — WHY ALPHAFLASK EXISTS                           */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 md:py-24 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <div className="flex items-center gap-2 mb-3">
@@ -188,7 +188,7 @@ export const AboutPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* 03 — MISSION                                         */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 md:py-24 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="flex items-center gap-2 mb-4">
             <span className="h-[1px] w-6 bg-sage/60" />
             <span className="text-xs font-semibold tracking-wider text-forest uppercase font-mono">
@@ -211,7 +211,7 @@ export const AboutPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* 04 — OPERATING PHILOSOPHY                            */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 md:py-24 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <div className="flex items-center gap-2 mb-3">
@@ -283,7 +283,7 @@ export const AboutPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* 05 — BUILD • BRAND • GROW                            */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 md:py-24 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <div className="flex items-center gap-2 mb-3">
@@ -391,7 +391,7 @@ export const AboutPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* 06 — TEAM                                            */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 md:py-24 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <div className="flex items-center gap-2 mb-3">
@@ -470,7 +470,7 @@ export const AboutPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* 07 — VALUES                                          */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 md:py-24 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <div className="flex items-center gap-2 mb-3">
@@ -526,7 +526,7 @@ export const AboutPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* 08 — HOW WE WORK                                     */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 md:py-24 border-b border-beige-dark/50">
+        <section className="py-8 md:py-12 border-b border-beige-dark/50">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
             <div>
               <div className="flex items-center gap-2 mb-3">
@@ -579,7 +579,7 @@ export const AboutPageContent: React.FC = () => {
         {/* ---------------------------------------------------- */}
         {/* 09 — CTA                                             */}
         {/* ---------------------------------------------------- */}
-        <section className="py-16 md:py-24">
+        <section className="py-8 md:py-12">
           <div className="p-8 sm:p-12 md:p-16 rounded-3xl bg-forest text-ivory border border-forest-hover relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-4 max-w-2xl">
               <span className="text-xs font-mono font-bold text-sage-light uppercase tracking-widest block">

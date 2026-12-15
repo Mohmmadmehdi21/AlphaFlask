@@ -20,7 +20,7 @@ export function ServicesPageContent() {
   return (
     <div className="pt-28 bg-ivory min-h-screen">
       {/* Services Parent Hero */}
-      <section className="pt-6 pb-16 md:pb-24 bg-ivory border-b border-beige-dark/50">
+      <section className="pt-6 pb-8 md:pb-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="mb-6">
             <Breadcrumbs items={[{ label: "Services" }]} />
@@ -61,9 +61,9 @@ export function ServicesPageContent() {
       </section>
 
       {/* CORE BUSINESS ARCHITECTURE: BUILD • BRAND • GROW */}
-      <section className="py-20 md:py-32 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
-          <div className="mb-16">
+          <div className="mb-12">
             <div className="flex items-center gap-2 mb-3">
               <span className="h-[1px] w-6 bg-sage/60" />
               <span className="text-xs font-semibold tracking-wider text-forest uppercase font-mono">
@@ -78,7 +78,7 @@ export function ServicesPageContent() {
             </p>
           </div>
 
-          <div className="space-y-20">
+          <div className="space-y-12">
             {/* PILLAR 1: BUILD */}
             <div id="build" className="space-y-8 scroll-mt-28">
               <div className="p-6 rounded-2xl bg-forest text-ivory flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-card">
@@ -263,7 +263,7 @@ export function ServicesPageContent() {
       </section>
 
       {/* SERVICE DIRECTORY */}
-      <section className="py-20 md:py-32 bg-ivory border-b border-beige-dark/50">
+      <section className="py-8 md:py-12 bg-ivory border-b border-beige-dark/50">
         <Container>
           <div className="mb-12">
             <div className="flex items-center gap-2 mb-3">

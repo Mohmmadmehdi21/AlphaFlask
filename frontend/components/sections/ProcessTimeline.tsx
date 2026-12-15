@@ -8,7 +8,7 @@ import { PROCESS_STEPS } from "@/data/process";
 
 export const ProcessTimeline: React.FC = () => {
   return (
-    <section className="py-20 md:py-32 bg-ivory border-t border-beige-dark/50 overflow-hidden">
+    <section className="py-8 md:py-12 bg-ivory border-t border-beige-dark/50 overflow-hidden">
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div>

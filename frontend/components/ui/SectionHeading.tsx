@@ -23,7 +23,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 mb-12 md:mb-16",
+        "flex flex-col gap-3 mb-8 md:mb-10",
         align === "center" && "items-center text-center max-w-3xl mx-auto",
         align === "left" && "max-w-2xl",
         className

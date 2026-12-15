@@ -17,6 +17,8 @@ declare global {
           email?: string;
         };
         utm?: Record<string, string>;
+        resize?: boolean;
+        inlineStyles?: boolean;
       }) => void;
     };
   }
@@ -37,13 +39,21 @@ export const CalendlyEmbed: React.FC<CalendlyEmbedProps> = ({
   const [loading, setLoading] = useState(true);
   const [useIframeFallback, setUseIframeFallback] = useState(false);
   const [iframeError, setIframeError] = useState(false);
+  const [containerHeight, setContainerHeight] = useState<string>("700px");
   const containerRef = useRef<HTMLDivElement>(null);
 
   const schedulingConfig = getSchedulingConfig();
   const targetUrl = url || schedulingConfig.rawUrl || DEFAULT_CALENDLY_EVENT_URL;
   const formattedUrl = buildCalendlyUrl(targetUrl);
 
-  // Listen for official Calendly scheduling event messages
+  // Responsive default height before Calendly height event fires
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setContainerHeight("950px");
+    }
+  }, []);
+
+  // Listen for official Calendly scheduling event messages and dynamic page height
   useEffect(() => {
     const handleMessage = (e: MessageEvent) => {
       if (typeof e.origin !== "string") return;
@@ -54,6 +64,13 @@ export const CalendlyEmbed: React.FC<CalendlyEmbedProps> = ({
           if (onBookingConfirmed) {
             onBookingConfirmed();
           }
+        } else if (e.data.event === "calendly.page_height" && e.data.payload?.height) {
+          const rawHeight = e.data.payload.height;
+          const formattedHeight = typeof rawHeight === "number" ? `${rawHeight}px` : String(rawHeight);
+          setContainerHeight(formattedHeight);
+          setLoading(false);
+        } else if (e.data.event === "calendly.event_type_viewed") {
+          setLoading(false);
         }
       }
     };
@@ -89,8 +106,8 @@ export const CalendlyEmbed: React.FC<CalendlyEmbedProps> = ({
           window.Calendly.initInlineWidget({
             url: formattedUrl,
             parentElement: containerRef.current,
+            resize: true,
           });
-          setLoading(false);
         } catch {
           setUseIframeFallback(true);
         }
@@ -125,9 +142,17 @@ export const CalendlyEmbed: React.FC<CalendlyEmbedProps> = ({
       }
     }, 3000);
 
+    // Safety timeout to ensure loader dismisses if 3rd-party events are delayed
+    const loadingSafetyTimer = setTimeout(() => {
+      if (isMounted) {
+        setLoading(false);
+      }
+    }, 2000);
+
     return () => {
       isMounted = false;
       clearTimeout(fallbackTimer);
+      clearTimeout(loadingSafetyTimer);
       if (script) {
         script.removeEventListener("load", initializeCalendly);
       }
@@ -135,7 +160,7 @@ export const CalendlyEmbed: React.FC<CalendlyEmbedProps> = ({
   }, [formattedUrl]);
 
   return (
-    <div className="relative w-full rounded-2xl overflow-hidden border border-beige-dark/70 bg-ivory shadow-card min-h-[680px] flex flex-col">
+    <div className="relative w-full max-w-[1000px] mx-auto rounded-2xl overflow-hidden border border-beige-dark/70 bg-ivory shadow-card flex flex-col">
       {/* Top action / status bar */}
       <div className="px-5 sm:px-6 py-3 bg-beige/40 border-b border-beige-dark/50 flex flex-wrap items-center justify-between text-xs font-mono gap-3">
         <span className="text-forest font-semibold uppercase flex items-center gap-1.5">
@@ -174,23 +199,22 @@ export const CalendlyEmbed: React.FC<CalendlyEmbedProps> = ({
       {!useIframeFallback ? (
         <div
           ref={containerRef}
-          className="w-full flex-1 min-h-[680px]"
-          style={{ minWidth: "320px", height: "700px" }}
+          className="calendly-inline-widget w-full transition-[height] duration-200"
+          style={{ minWidth: "320px", height: containerHeight }}
         />
       ) : (
         /* Fallback iframe if script is blocked by browser extension */
         <iframe
           src={formattedUrl}
           width="100%"
-          height="700"
-          frameBorder="0"
+          style={{ minWidth: "320px", height: containerHeight, border: "none" }}
           title="Select a Discovery Call Slot with AlphaFlask"
           onLoad={() => setLoading(false)}
           onError={() => {
             setLoading(false);
             setIframeError(true);
           }}
-          className="w-full flex-1 min-h-[680px]"
+          className="w-full transition-[height] duration-200"
         />
       )}
 
